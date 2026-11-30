@@ -254,7 +254,7 @@
   "iconClick_open_hint": { "message": "First click opens the panel, the next click saves the page (with the form shown, or the form for this website)." },
   "iconClick_quick": { "message": "Saves right away" },
   "iconClick_quick_hint": { "message": "Uses the form for the current website (see below); without one, the panel opens." },
-  "optFormAuto": { "message": "Automatically by website (e.g. Amazon form on amazon.de)" },
+  "optFormAuto": { "message": "Automatically by website" },
   "optShortcuts": { "message": "Keyboard shortcuts" },
   "optEditShortcuts": { "message": "Change shortcuts in Chrome" },
   "optNoShortcut": { "message": "Not set" },

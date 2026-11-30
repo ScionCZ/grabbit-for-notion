@@ -674,7 +674,9 @@ function keepValues(exceptSource) {
   S.overrides = {};
   for (const fl of S.fields) {
     if (exceptSource && S.form.fields?.[fl.name]?.source === exceptSource) continue;
-    S.overrides[fl.name] = fl.raw();
+    // Only what the user changed: untouched fields take the fresh value from the page (e.g. when the form
+    // was opened before the page had been read).
+    if (!sameRaw(fl.raw(), fl.original)) S.overrides[fl.name] = fl.raw();
   }
   S.noteDraft = $("#note")?.value || "";
   queueMicrotask(() => (S.overrides = null));

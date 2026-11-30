@@ -254,7 +254,7 @@
   "iconClick_open_hint": { "message": "První kliknutí otevře panel, další uloží stránku (zobrazeným formulářem, nebo formulářem pro tento web)." },
   "iconClick_quick": { "message": "Hned uloží" },
   "iconClick_quick_hint": { "message": "Použije formulář pro aktuální web (viz níže); když žádný není, otevře se panel." },
-  "optFormAuto": { "message": "Automaticky podle webu (např. formulář Amazon na amazon.de)" },
+  "optFormAuto": { "message": "Automaticky podle webu" },
   "optShortcuts": { "message": "Klávesové zkratky" },
   "optEditShortcuts": { "message": "Změnit zkratky v Chromu" },
   "optNoShortcut": { "message": "Nenastaveno" },

@@ -2,7 +2,7 @@
 
 ## 1. Před první publikací
 
-- [ ] **Název a značka.** Notion je ochranná známka, proto název drží vzor „… for Notion“ a nepoužívá logo Notionu ani jeho barvy. Název `Snip for Notion` je pracovní, změníte ho v `_locales/*/messages.json` (`extName`).
+- [x] **Název a značka.** Notion je ochranná známka, proto název drží vzor „… for Notion“ a nepoužívá logo Notionu ani jeho barvy. Název `Snip for Notion` je pracovní, změníte ho v `_locales/*/messages.json` (`extName`).
 - [x] **Kontakt** je v zásadách ochrany soukromí ([docs/privacy.md](docs/privacy.md)): GitHub Issues.
 - [x] **Veřejná URL zásad ochrany soukromí:** https://scioncz.github.io/snip-for-notion/privacy/ (GitHub Pages ze složky `docs`).
 - [ ] **Otestování v čistém profilu Chrome:** instalace, propojení, uložení do databáze i do stránky, kontextová nabídka.
@@ -27,12 +27,15 @@ Vytvoří `dist/snip-for-notion-<verze>.zip`. Ten nahrajte přes **New item** (p
 - **Popis.** Návrh je níže, v angličtině i češtině. Pro češtinu přidejte v konzoli další jazyk.
 - **Kategorie:** Productivity → Tools / Workflow & Planning.
 - **Ikona:** `icons/icon128.png`.
-- **Snímky obrazovky:** 1–5 kusů, 1280×800 nebo 640×400 px. Doporučuju tyto:
-  1. boční panel nad produktem s vyplněným formulářem (cena, název, obrázek),
-  2. editor formuláře s vybíráním prvku na stránce (📍),
-  3. uložená položka v databázi Notionu,
-  4. seznam formulářů s označením „Tento web“.
-- **Small promo tile** 440×280 (nepovinné, ale pomáhá ve vyhledávání).
+- **Snímky obrazovky** (1280×800, hotové ve složce [store/](store/)), nahrajte v tomto pořadí:
+  1. `1-save-light.png`: boční panel nad produktem s vyplněnými vlastnostmi,
+  2. `2-pick-light.png`: výběr ceny klikem na stránce,
+  3. `3-forms-dark.png`: formuláře ve skupinách (tmavý motiv),
+  4. `4-edit-dark.png`: editor formuláře,
+  5. `5-settings.png`: nastavení chování.
+- **Small promo tile** 440×280: `store/promo-small-440x280.png`.
+- **Marquee promo tile** 1400×560 (nepovinné): `store/promo-marquee-1400x560.png`.
+- Obrázky ukazují fiktivní obchod „Northwind“ a ukázková data, žádnou skutečnou značku.
 
 ### Návrh popisu (EN)
 
