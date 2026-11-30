@@ -333,12 +333,13 @@
   const meta = {
     title: (metaContent("og:title", "twitter:title") || document.title || location.href).slice(0, 2000),
     url: location.href,
+    canonical: document.querySelector("link[rel='canonical']")?.href || "",
     description: metaContent("description", "og:description", "twitter:description").slice(0, 2000),
     image: abs(metaContent("og:image", "og:image:url", "twitter:image")),
     // Prefer large PNG icons: Notion shows them better than .ico files.
     favicon: ["link[rel='apple-touch-icon']", "link[rel~='icon'][sizes='192x192']", "link[rel~='icon'][type='image/png']",
       "link[rel~='icon'][type='image/svg+xml']", "link[rel~='icon']"]
-      .map((s) => abs(document.querySelector(s)?.getAttribute("href"))).find(Boolean) || abs("/favicon.ico"),
+      .map((s) => abs(document.querySelector(s)?.getAttribute("href"))).find(Boolean) || null, // no guessing /favicon.ico: it is often missing
     siteName: metaContent("og:site_name", "application-name") || location.hostname.replace(/^www\./, ""),
     author: metaContent("author", "article:author", "twitter:creator"),
     published: metaContent("article:published_time", "datePublished", "date", "pubdate")
@@ -346,8 +347,8 @@
 
   let article = null;
   let selection = null;
-  try { selection = selectionBlocks(); } catch (e) { console.warn("[Snip] selection:", e); }
-  try { article = articleBlocks(meta.title); } catch (e) { console.warn("[Snip] article:", e); }
+  try { selection = selectionBlocks(); } catch (e) { console.warn("[Grabbit] selection:", e); }
+  try { article = articleBlocks(meta.title); } catch (e) { console.warn("[Grabbit] article:", e); }
 
   return { meta, article, selection, selectionText: (getSelection()?.toString() || "").slice(0, 5000) };
 })();

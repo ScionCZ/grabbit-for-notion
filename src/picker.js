@@ -5,23 +5,25 @@
 
   const msg = (k) => chrome.i18n.getMessage(k) || k;
   const Z = "2147483647";
-  const ACCENT = "#2383e2";
+  // Drawn on the web page itself, where the panel's styles do not apply.
+  const C = { accent: "#2383e2", bar: "#191919", text: "#ffffff", fill: "rgba(35,131,226,.12)" };
+  const ACCENT = C.accent;
 
   const box = document.createElement("div");
   Object.assign(box.style, {
     position: "fixed", zIndex: Z, pointerEvents: "none", border: `2px solid ${ACCENT}`,
-    background: "rgba(35,131,226,.12)", borderRadius: "3px", transition: "all 60ms ease-out", display: "none"
+    background: C.fill, borderRadius: "3px", transition: "all 60ms ease-out", display: "none"
   });
   const tag = document.createElement("div");
   Object.assign(tag.style, {
-    position: "fixed", zIndex: Z, pointerEvents: "none", background: ACCENT, color: "#fff",
+    position: "fixed", zIndex: Z, pointerEvents: "none", background: C.accent, color: C.text,
     font: "12px/1.4 system-ui, sans-serif", padding: "2px 6px", borderRadius: "3px",
     maxWidth: "360px", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis", display: "none"
   });
   const bar = document.createElement("div");
   Object.assign(bar.style, {
     position: "fixed", zIndex: Z, top: "12px", left: "50%", transform: "translateX(-50%)",
-    background: "#191919", color: "#fff", font: "13px/1.4 system-ui, sans-serif", padding: "8px 14px",
+    background: C.bar, color: C.text, font: "13px/1.4 system-ui, sans-serif", padding: "8px 14px",
     borderRadius: "8px", boxShadow: "0 6px 20px rgba(0,0,0,.3)", pointerEvents: "none"
   });
   bar.textContent = msg("pickerBar");

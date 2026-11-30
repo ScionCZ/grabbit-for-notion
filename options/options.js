@@ -88,13 +88,22 @@ async function renderPerm() {
     name.textContent = siteName(o);
     const rm = document.createElement("button");
     rm.type = "button";
-    rm.className = "secondary small";
+    rm.className = "secondary sm";
     rm.textContent = t("remove");
     rm.onclick = async () => { await chrome.permissions.remove({ origins: [o] }); renderPerm(); };
     li.append(name, rm);
     return li;
   }));
   $("#siteInput").closest(".row").hidden = all;
+  // Optional "tabs" permission ("Recognise sites"): the panel can see which site a tab is.
+  const recognise = await chrome.permissions.contains({ permissions: ["tabs"] });
+  $("#recogniseState").textContent = recognise ? "✓ " + t("on") : t("off");
+  $("#recogniseBtn").textContent = recognise ? t("optPagesRevoke") : t("permGrant");
+  $("#recogniseBtn").onclick = async () => {
+    if (recognise) await chrome.permissions.remove({ permissions: ["tabs"] });
+    else await chrome.permissions.request({ permissions: ["tabs"] });
+    renderPerm();
+  };
 }
 
 async function addSite() {

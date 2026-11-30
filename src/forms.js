@@ -16,6 +16,10 @@
 //         | { source: "static", value }                // fixed value (raw field value)
 import { textRT, plain } from "./notion.js";
 import { FORM_ICONS } from "./icons.js";
+import { cleanUrl } from "./url.js";
+
+// The address used for the URL property and to find a page saved before.
+export const pageUrl = (meta) => cleanUrl(meta?.url, meta?.canonical);
 
 export const CLIP_MODES = ["page", "selection", "bookmark", "none"];
 
@@ -100,7 +104,7 @@ export function sourcesFor(type) {
   }
 }
 
-const IMAGE_NAME = /(image|img|cover|thumb|picture|photo|obráz|náhled|fotk)/;
+const IMAGE_NAME = /(image|img|cover|thumb|picture|photo)/;
 
 // A sensible starting point when a form is created or its database changes.
 export function defaultMappings(schema) {
@@ -112,16 +116,16 @@ export function defaultMappings(schema) {
     let m;
     switch (prop.type) {
       case "title": m = { source: "title" }; break;
-      case "url": m = IMAGE_NAME.test(n) ? once("image", { source: "image" }) : /(icon|ikon|favicon)/.test(n) ? once("favicon", { source: "favicon" }) : once("url", { source: "url" }); break;
-      case "files": m = IMAGE_NAME.test(n) ? once("image", { source: "image" }) : /(icon|ikon|favicon)/.test(n) ? once("favicon", { source: "favicon" }) : undefined; break;
+      case "url": m = IMAGE_NAME.test(n) ? once("image", { source: "image" }) : /(icon|favicon|logo)/.test(n) ? once("favicon", { source: "favicon" }) : once("url", { source: "url" }); break;
+      case "files": m = IMAGE_NAME.test(n) ? once("image", { source: "image" }) : /(icon|favicon|logo)/.test(n) ? once("favicon", { source: "favicon" }) : undefined; break;
       case "rich_text":
-        if (/(desc|popis|excerpt|summary|shrnut|perex|abstract|anotac)/.test(n)) m = once("desc", { source: "description" });
-        else if (/(author|autor)/.test(n)) m = once("author", { source: "author" });
-        else if (/(site|web|domain|doména)/.test(n)) m = once("site", { source: "siteName" });
+        if (/(desc|excerpt|summary|abstract|intro)/.test(n)) m = once("desc", { source: "description" });
+        else if (/(author|by|writer)/.test(n)) m = once("author", { source: "author" });
+        else if (/(site|web|domain|source)/.test(n)) m = once("site", { source: "siteName" });
         break;
       case "date":
-        if (/(publi|vydán|vyšl)/.test(n)) m = once("published", { source: "published" });
-        else if (/(saved|clipped|added|ulož|přidán)/.test(n)) m = once("today", { source: "today" });
+        if (/(publi|released)/.test(n)) m = once("published", { source: "published" });
+        else if (/(saved|clipped|added|created)/.test(n)) m = once("today", { source: "today" });
         break;
     }
     if (m) fields[name] = m;
@@ -281,7 +285,7 @@ export function resolveRaw(prop, mapping, ctx) {
   let v;
   switch (mapping.source) {
     case "title": v = meta.title; break;
-    case "url": v = meta.url; break;
+    case "url": v = cleanUrl(meta.url, meta.canonical); break;
     case "description": v = meta.description; break;
     case "image": v = meta.image; break;
     case "favicon": v = meta.favicon; break;

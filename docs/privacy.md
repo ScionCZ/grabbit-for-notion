@@ -1,13 +1,13 @@
 ---
-title: Privacy Policy – Snip for Notion
+title: Privacy Policy – Grabbit for Notion
 permalink: /privacy/
 ---
 
-# Privacy Policy: Snip for Notion
+# Privacy Policy: Grabbit for Notion
 
 _Last updated: 30 November 2026_
 
-Snip for Notion is a browser extension that saves web pages, selected text and links to the user's own Notion workspace.
+Grabbit for Notion is a browser extension that saves web pages, selected text and links to the user's own Notion workspace.
 
 ## What the extension handles
 
@@ -36,10 +36,5 @@ Uninstall the extension to delete all locally stored data (token, forms, setting
 
 ## Contact
 
-Questions or problems: [open an issue on GitHub](https://github.com/ScionCZ/snip-for-notion/issues).
+Questions or problems: [open an issue on GitHub](https://github.com/ScionCZ/grabbit-for-notion/issues).
 
----
-
-## Zásady ochrany soukromí (česky)
-
-Rozšíření ukládá token integrace Notionu, formuláře, nastavení a adresy stránek, které jste uložili, jen lokálně v prohlížeči. Obsah stránky, kterou se rozhodnete uložit, posílá jen na `api.notion.com`, a jen po vaší akci. Přístup k webům je volitelný (všechny, jen vybrané, nebo žádné). Rozšíření nesbírá analytiku ani historii prohlížení a nic neposílá autorovi ani třetím stranám kromě Notionu. Odinstalací rozšíření se všechna lokální data smažou. Dotazy: [GitHub Issues](https://github.com/ScionCZ/snip-for-notion/issues).

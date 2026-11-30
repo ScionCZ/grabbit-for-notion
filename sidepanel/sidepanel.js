@@ -7,7 +7,7 @@ import { el, makeField, makeInput, EDITABLE, TYPE_ICON, pageIcon, normalizeName 
 import { svg, formIcon, FORM_ICONS } from "../src/icons.js";
 import {
   getForms, setForms, saveForm, deleteForm, newId, matchesUrl, sourcesFor, defaultMappings, orderedEntries, COLORS,
-  readElementsInTab, resolveRaw, serialize, urlProperty, pageExtras, imageBlock, CLIP_MODES
+  readElementsInTab, resolveRaw, serialize, urlProperty, pageExtras, imageBlock, CLIP_MODES, pageUrl
 } from "../src/forms.js";
 
 const $ = (s, r = document) => r.querySelector(s);
@@ -85,7 +85,8 @@ function toast(message, actionLabel, onAction) {
 // Button with a main action and an arrow that opens more actions (used for access and saving).
 function splitButton({ label, onMain, items, menuLabel, id, variant = "primary", icon }) {
   const menu = el("div", { class: "split-menu", role: "menu", hidden: true });
-  const caret = el("button", { type: "button", class: variant + " split-caret", "aria-haspopup": "menu", "aria-expanded": "false",
+  const kind = variant === "dashed" ? "secondary dashed" : variant; // dashed = secondary with a dashed border
+  const caret = el("button", { type: "button", class: kind + " split-caret", "aria-haspopup": "menu", "aria-expanded": "false",
     title: menuLabel, "aria-label": menuLabel }, svg("chevronDown", "sm"));
   const wrap = el("div", { class: "split split-" + variant });
   const outside = (e) => { if (!e.composedPath().includes(wrap)) closeMenu(); };
@@ -104,13 +105,13 @@ function splitButton({ label, onMain, items, menuLabel, id, variant = "primary",
     caret.setAttribute("aria-expanded", "true");
     document.addEventListener("pointerdown", outside);
   };
-  fill(wrap, menu, el("button", { type: "button", class: variant + " split-main", id, onclick: onMain }, icon || null, label), caret);
+  fill(wrap, menu, el("button", { type: "button", class: kind + " split-main", id, onclick: onMain }, icon || null, label), caret);
   return wrap;
 }
 
 // Header pill with the access state of the current site:
 //   green  – allowed permanently;
-//   yellow – readable only now, because the Snip icon was clicked on this tab (Chrome's one-time access);
+//   yellow – readable only now, because the Grabbit icon was clicked on this tab (Chrome's one-time access);
 //   orange – not readable.
 // Unless allowed, a bar below the header (pushing the content down) offers to allow the site; it stays until
 // the site is allowed.
@@ -200,6 +201,7 @@ function go(view, form) {
   S.modeChosen = false;
   S.open = new Set();
   S.focusName = view === "edit" && !!form?.isNew;
+  S.editStart = view === "edit" ? "pending" : null; // set after the first render, to notice unsaved changes
   setStatus("");
   if (S.form && S.tab) {
     readElementsInTab(S.tab.id, effForm()).then((els) => { S.elements = els; render(); });
@@ -301,7 +303,7 @@ async function renderHome() {
       formIcon(f, "lg"),
       el("span", { class: "form-text" }, el("span", { class: "form-name" }, f.name || t("untitled"))),
       match ? el("span", { class: "badge" }, t("thisSite")) : null,
-      el("button", { type: "button", class: "icon-btn edit", title: t("editForm"), "aria-label": t("editForm"),
+      el("button", { type: "button", class: "ghost icon edit", title: t("editForm"), "aria-label": t("editForm"),
         onclick: (e) => { e.stopPropagation(); go("edit", structuredClone(f)); } }, svg("pencil")),
       el("span", { class: "chev" }, svg("chevron")));
   };
@@ -350,8 +352,8 @@ async function renderHome() {
           onclick: (e) => { e.preventDefault(); e.stopPropagation(); } }, svg("grip")),
         svg("chevron", "sm"), svg("folder", "folder"), nameEl,
         el("span", { class: "group-acts" },
-          el("button", { type: "button", class: "icon-btn xs", title: t("renameGroup"), "aria-label": t("renameGroup"), onclick: stop(rename) }, svg("pencil")),
-          el("button", { type: "button", class: "icon-btn xs", title: t("deleteGroup"), "aria-label": t("deleteGroup"), onclick: stop(() => deleteGroup(g)) }, svg("x"))),
+          el("button", { type: "button", class: "ghost icon sm", title: t("renameGroup"), "aria-label": t("renameGroup"), onclick: stop(rename) }, svg("pencil")),
+          el("button", { type: "button", class: "ghost icon sm", title: t("deleteGroup"), "aria-label": t("deleteGroup"), onclick: stop(() => deleteGroup(g)) }, svg("x"))),
         el("span", { class: "faint small count" }, String(items.length))),
       list);
   };
@@ -392,7 +394,7 @@ async function renderHome() {
     input.onkeydown = (e) => { if (e.key === "Enter") done(true); if (e.key === "Escape") done(false); };
     setTimeout(() => input.focus());
     return el("div", { class: "row new-group" }, svg("folder", "folder"), input,
-      el("button", { type: "button", class: "secondary small", onclick: () => done(true) }, t("create")));
+      el("button", { type: "button", class: "secondary sm", onclick: () => done(true) }, t("create")));
   })() : null;
 
   fill(view,
@@ -401,7 +403,7 @@ async function renderHome() {
     newGroupRow,
     el("div", { class: "home-actions" },
       splitButton({
-        variant: "add", icon: svg("plus"), label: t("newForm"), menuLabel: t("moreCreate"),
+        variant: "dashed", icon: svg("plus"), label: t("newForm"), menuLabel: t("moreCreate"),
         onMain: () => go("edit", newDraft()),
         items: [{ label: t("newGroup"), onClick: () => { S.open.add("newGroup"); render(); } }]
       })));
@@ -460,7 +462,7 @@ function iconBody(cfg, pickKey, changed) {
   if (S.picking === pickKey) parts.push(pickWait());
   else if (cfg.pageIcon.source === "element") {
     parts.push(el("div", { class: "pick-info" }, el("code", { title: cfg.pageIcon.selector }, cfg.pageIcon.selector),
-      el("button", { type: "button", class: "link-btn", onclick: () => startPicking(pickKey) }, t("pickAgain"))));
+      el("button", { type: "button", class: "ghost", onclick: () => startPicking(pickKey) }, t("pickAgain"))));
   }
   if (cfg.pageIcon.source === "emoji") {
     const input = el("input", { type: "text", class: "emoji-input", value: cfg.pageIcon.emoji || "", placeholder: "🙂", maxlength: 8, "aria-label": t("icon_emoji") });
@@ -488,7 +490,7 @@ function imageBody(cfg, pickKey, changed) {
   else if (cfg.image.source === "element") {
     parts.push(el("div", { class: "pick-info" }, el("code", { title: cfg.image.selector }, cfg.image.selector),
       x.imageUrl ? el("img", { class: "pv-thumb", src: x.imageUrl, alt: "" }) : muted(t("elementMissing")),
-      el("button", { type: "button", class: "link-btn", onclick: () => startPicking(pickKey) }, t("pickAgain"))));
+      el("button", { type: "button", class: "ghost", onclick: () => startPicking(pickKey) }, t("pickAgain"))));
   }
   if (cfg.image.source !== "none") {
     parts.push(el("div", { class: "body-label" }, t("imagePlacement")),
@@ -556,7 +558,7 @@ async function renderClip() {
     }
     const urlProp = f.detectExisting && f.target.type === "data_source" && urlProperty(f, S.schema);
     if (urlProp && isHttp(S.page?.meta?.url)) {
-      findPageByUrl(f.target.id, urlProp, S.page.meta.url)
+      findPageByUrl(f.target.id, urlProp, pageUrl(S.page.meta))
         .then((p) => { if (p && S.view === "clip" && S.form === f) { S.existing = p; render(); } })
         .catch(() => {});
     }
@@ -774,19 +776,11 @@ function previewText(prop, m) {
   return String(raw).replace(/\s+/g, " ").slice(0, 120);
 }
 
-function staticLabel(prop, raw) {
-  if (isEmptyRaw(raw)) return null;
-  if (prop.type === "checkbox") return "✓";
-  if (prop.type === "relation") return raw.map((r) => r.title || t("untitled")).join(", ");
-  if (prop.type === "people") return t("peopleCount", [String(raw.length)]);
-  if (Array.isArray(raw)) return raw.join(", ");
-  return String(raw);
-}
 
 // Right side of a property row: a fixed value as plain text, a page source as a blue badge.
 function valueLabel(prop, m) {
   if (!m) return muted(t("emptyValue"));
-  if (m.source === "static") return el("span", { class: "static-val" }, staticLabel(prop, m.value) ?? t("emptyValue"));
+  if (m.source === "static") return el("span", { class: "static-val" }, rawText(prop, m.value));
   if (m.source === "element") {
     const v = previewText(prop, m);
     const missing = resolveRaw(prop, m, ctx()) === undefined;
@@ -818,6 +812,7 @@ async function renderEditor() {
       setStatus(e.message, "error");
     }
   }
+  if (S.editStart === "pending") S.editStart = JSON.stringify(f);
 
   // Icon and name read as one title, like a Notion page; the icon opens the icon picker.
   const name = el("input", { type: "text", class: "name-input", value: f.name, placeholder: t("formNamePlaceholder"), "aria-label": t("formName") });
@@ -862,7 +857,7 @@ async function renderEditor() {
         input.oninput = () => (f.urlPattern = input.value.trim());
         input.onchange = () => { f.urlPattern = normalizePattern(input.value); setRowValue(input, f.urlPattern || muted(t("anySite"))); };
         return [el("div", { class: "row" }, input,
-            host && isHttp(S.page?.meta?.url) ? el("button", { type: "button", class: "secondary small",
+            host && isHttp(S.page?.meta?.url) ? el("button", { type: "button", class: "secondary sm",
               onclick: () => { f.urlPattern = host; render(); } }, host) : null),
           el("p", { class: "hint" }, t("formSiteHint"))];
       }
@@ -894,12 +889,8 @@ async function renderEditor() {
   for (const img of view.querySelectorAll("img.pv-icon, img.pv-thumb")) img.onerror = () => img.remove();
 
   setActions(
-    !f.isNew ? el("button", { type: "button", class: "danger-link", onclick: async () => {
-      if (!confirm(t("confirmDelete", [f.name || t("untitled")]))) return;
-      await deleteForm(f.id);
-      go("home");
-    } }, t("delete")) : null,
-    el("button", { type: "button", class: "secondary", onclick: () => go("home") }, t("cancel")),
+    !f.isNew ? el("button", { type: "button", class: "ghost danger", onclick: () => removeForm(f) }, t("delete")) : null,
+    el("button", { type: "button", class: "secondary", onclick: leaveEditor }, t("cancel")),
     el("button", { type: "button", class: "primary", onclick: saveEditor }, t("saveForm")));
 }
 
@@ -929,7 +920,7 @@ function iconPicker(f, headIcon) {
 }
 
 const pickWait = () => el("div", { class: "pick-wait" }, el("span", { class: "busy" }, t("pickWaiting")),
-  el("button", { type: "button", class: "link-btn", onclick: () => { stopPicking(); render(); } }, t("cancel")));
+  el("button", { type: "button", class: "ghost", onclick: () => { stopPicking(); render(); } }, t("cancel")));
 
 function fieldsSection() {
   const f = S.form;
@@ -983,9 +974,9 @@ function pageFieldRow(key) {
     el("button", { type: "button", class: "handle", title: t("dragToMove"), "aria-label": t("dragToMove") + ": " + label }, svg("grip")),
     el("button", { type: "button", class: "rc-main", "aria-expanded": String(open), onclick: () => toggleOpen(openKey) },
       el("span", { class: "rc-label" }, label), el("span", { class: "rc-value" }, value)),
-    cfg.source !== "none" ? el("button", { type: "button", class: "icon-btn xs", title: t("clearValue"), "aria-label": t("clearValue"),
+    cfg.source !== "none" ? el("button", { type: "button", class: "ghost icon sm", title: t("clearValue"), "aria-label": t("clearValue"),
       onclick: () => { if (isIcon) f.pageIcon = { source: "none" }; else f.image = { ...f.image, source: "none" }; render(); } }, svg("x")) : null,
-    el("button", { type: "button", class: "icon-btn xs", title: t(isHidden ? "showField" : "hideField"), "aria-label": t(isHidden ? "showField" : "hideField"),
+    el("button", { type: "button", class: "ghost icon sm", title: t(isHidden ? "showField" : "hideField"), "aria-label": t(isHidden ? "showField" : "hideField"),
       onclick: () => { f.hidden = isHidden ? f.hidden.filter((n) => n !== key) : [...f.hidden, key]; render(); } },
       svg(isHidden ? "eye" : "eyeOff")));
   const body = open ? el("div", { class: "rc-body" }, ...(isIcon ? iconBody(f, "__icon", render) : imageBody(f, "__image", render))) : null;
@@ -1004,9 +995,9 @@ function fieldRow(name, prop) {
     el("button", { type: "button", class: "rc-main", "aria-expanded": String(open), onclick: () => toggleOpen(key) },
       S.settings.typeIcons ? el("span", { class: "type-ico" }, TYPE_ICON[prop.type] || "") : null,
       el("span", { class: "rc-label", title: name }, nm(name)), valueEl),
-    m ? el("button", { type: "button", class: "icon-btn xs", title: t("clearValue"), "aria-label": t("clearValue"),
+    m ? el("button", { type: "button", class: "ghost icon sm", title: t("clearValue"), "aria-label": t("clearValue"),
       onclick: () => { delete f.fields[name]; render(); } }, svg("x")) : null,
-    el("button", { type: "button", class: "icon-btn xs", title: t(isHidden ? "showField" : "hideField"), "aria-label": t(isHidden ? "showField" : "hideField"),
+    el("button", { type: "button", class: "ghost icon sm", title: t(isHidden ? "showField" : "hideField"), "aria-label": t(isHidden ? "showField" : "hideField"),
       onclick: () => {
         f.hidden = isHidden ? f.hidden.filter((n) => n !== name) : [...f.hidden, name];
         render();
@@ -1037,7 +1028,7 @@ function fieldBody(name, prop, valueEl) {
     else if (m?.source === "element") {
       body.append(el("div", { class: "pick-info" }, el("code", { title: m.selector }, m.selector),
         el("span", { class: "pick-preview" }, previewText(prop, m)),
-        el("button", { type: "button", class: "link-btn", onclick: () => startPicking(name) }, t("pickAgain"))));
+        el("button", { type: "button", class: "ghost", onclick: () => startPicking(name) }, t("pickAgain"))));
     } else if (m?.source === "selection") {
       body.append(el("div", { class: "map-preview" }, previewText(prop, m)), el("p", { class: "hint" }, t("selectionHint")));
     } else if (m && m.source !== "static") {
@@ -1157,6 +1148,33 @@ function sortable(lists, onDrop) {
     raf = requestAnimationFrame(tick);
   }
 }
+// Deleting a form happens at once; Undo puts it back where it was.
+async function removeForm(f) {
+  const forms = await getForms();
+  const at = forms.findIndex((x) => x.id === f.id);
+  const original = forms[at];
+  await deleteForm(f.id);
+  S.editStart = null;
+  go("home");
+  toast(t("toastFormDeleted", [f.name || t("untitled")]), t("undo"), async () => {
+    const now = await getForms();
+    now.splice(Math.max(0, at), 0, original);
+    await setForms(now);
+    render();
+  });
+}
+
+// Leaving the editor with unsaved changes asks first, in the footer.
+function leaveEditor() {
+  const dirty = S.view === "edit" && S.editStart !== null && JSON.stringify(S.form) !== S.editStart;
+  if (!dirty) return go("home");
+  setStatus(t("unsavedChanges"));
+  setActions(
+    el("button", { type: "button", class: "ghost danger", onclick: () => { S.editStart = null; go("home"); } }, t("discard")),
+    el("button", { type: "button", class: "secondary", onclick: () => { setStatus(""); renderEditor(); } }, t("keepEditing")),
+    el("button", { type: "button", class: "primary", onclick: saveEditor }, t("saveForm")));
+}
+
 async function saveEditor() {
   const f = S.form;
   if (!f.target) return setStatus(t("errNoTarget"), "error");
@@ -1269,7 +1287,13 @@ async function init() {
   $("#openOptions").onclick = () => chrome.runtime.openOptionsPage();
   $("#back").replaceChildren(svg("back"));
   $("#editBtn").replaceChildren(svg("pencil"));
-  $("#back").onclick = () => go("home");
+  $("#back").onclick = () => (S.view === "edit" ? leaveEditor() : go("home"));
+  // Ctrl+Enter (Cmd+Enter) saves: the page in the save view, the form in the editor.
+  document.addEventListener("keydown", (e) => {
+    if (e.key !== "Enter" || !(e.ctrlKey || e.metaKey)) return;
+    if (S.view === "clip") $("#save")?.click();
+    if (S.view === "edit") { e.preventDefault(); saveEditor(); }
+  });
   S.settings = await getSettings();
   // Show the panel straight away; the page is read in the background and the view updated.
   render();

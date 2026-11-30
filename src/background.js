@@ -1,9 +1,12 @@
 import { getDataSource, createPage, updatePage, findPageByUrl, sourceBlock, bookmarkBlock, textRT, stripImages } from "./notion.js";
 import { extractPage, isHttp } from "./page.js";
 import { getSettings, AUTO_FORM } from "./settings.js";
-import { getForms, readElementsInTab, buildProperties, urlProperty, pageExtras, imageBlock, matchesUrl } from "./forms.js";
+import { getForms, readElementsInTab, buildProperties, urlProperty, pageExtras, imageBlock, matchesUrl, pageUrl } from "./forms.js";
+import { cleanUrl } from "./url.js";
 
 const msg = (key) => chrome.i18n.getMessage(key);
+// Toolbar badge colours (Chrome draws the badge, so these cannot come from the panel's CSS).
+const BADGE = { busy: "#787774", error: "#d44c47", saved: "#448361" };
 
 // The toolbar icon is handled here (not by Chrome's automatic "open the panel"): only then does the click
 // grant activeTab, so the panel can read the current page even when no site is allowed permanently.
@@ -114,7 +117,7 @@ async function quickSave(info, tab, form) {
     chrome.runtime.openOptionsPage();
     return;
   }
-  badge(tab.id, "…", "#787774");
+  badge(tab.id, "…", BADGE.busy);
   const settings = await getSettings();
   const page = await extractPage(tab);
   let meta = page.meta;
@@ -149,7 +152,7 @@ async function quickSave(info, tab, form) {
   const extras = info.menuItemId === "save-link" ? {} : pageExtras(form, ctx);
 
   const urlProp = form.detectExisting && form.target.type === "data_source" && urlProperty(form, schema);
-  const existing = urlProp && isHttp(meta.url) ? await findPageByUrl(form.target.id, urlProp, meta.url) : null;
+  const existing = urlProp && isHttp(meta.url) ? await findPageByUrl(form.target.id, urlProp, pageUrl(meta)) : null;
   let saved;
   if (existing) saved = await updatePage(existing.id, properties, { icon: extras.icon, cover: extras.cover });
   else {
@@ -165,7 +168,7 @@ function runQuickSave(info, tab, form) {
     .catch((e) => {
       console.error(e);
       chrome.runtime.sendMessage({ type: "snip-toast", text: e.message, error: true }).catch(() => {});
-      badge(tab.id, "!", "#c62828");
+      badge(tab.id, "!", BADGE.error);
       chrome.action.setTitle({ tabId: tab.id, title: e.message });
     })
     .then(() => setTimeout(() => refreshSaved(tab.id, tab.url), 5000)); // an error badge goes back to the saved state
@@ -174,7 +177,7 @@ function runQuickSave(info, tab, form) {
 /* ---------- "saved" indicator ----------
    Pages saved from this browser are remembered (address → Notion page, last 1000), and the toolbar icon
    shows a green ✓ on them. */
-const savedKey = (u) => { try { const x = new URL(u); x.hash = ""; return /^https?:$/.test(x.protocol) ? x.href : null; } catch { return null; } };
+const savedKey = (u) => (/^https?:\/\//i.test(u || "") ? cleanUrl(u) : null);
 
 async function markSaved(tabId, url, notionUrl) {
   const key = savedKey(url);
@@ -190,7 +193,7 @@ async function markSaved(tabId, url, notionUrl) {
 
 function showSaved(tabId, yes) {
   chrome.action.setBadgeText({ tabId, text: yes ? "✓" : "" }).catch(() => {});
-  if (yes) chrome.action.setBadgeBackgroundColor({ tabId, color: "#2e7d32" }).catch(() => {});
+  if (yes) chrome.action.setBadgeBackgroundColor({ tabId, color: BADGE.saved }).catch(() => {});
   chrome.action.setTitle({ tabId, title: yes ? msg("alreadySaved") : msg("actionTitle") }).catch(() => {});
 }
 
@@ -201,7 +204,7 @@ async function refreshSaved(tabId, url) {
   showSaved(tabId, !!saved[key]);
 }
 
-// The address is known for tabs Snip may read (or with the "tabs" permission).
+// The address is known for tabs Grabbit may read (or with the "tabs" permission).
 chrome.tabs.onUpdated.addListener((tabId, info, tab) => {
   if (info.status === "complete" && tab.url) refreshSaved(tabId, tab.url);
 });
