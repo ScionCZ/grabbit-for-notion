@@ -13,11 +13,11 @@ Everything needed to publish the extension. Build the package with `.\tools\pack
 - **Category:** Productivity → Tools
 - **Language:** English
 - **Icon:** `icons/icon128.png`
-- **Screenshots (1280×800), in this order:** `1-save-light.png`, `2-pick-light.png`, `3-forms-dark.png`, `4-edit-dark.png`, `5-settings.png`
+- **Screenshots (1280×800), in this order:** `1-forms.png`, `2-pick.png`, `3-save.png`, `4-notion.png`
 - **Small promo tile (440×280):** `promo-small-440x280.png`
 - **Marquee (1400×560, optional):** `promo-marquee-1400x560.png`
 
-The images use a made-up shop and sample data, no real brand.
+The screenshots are real captures of the extension in the browser, on public product pages.
 
 ### Summary (132 characters max)
 

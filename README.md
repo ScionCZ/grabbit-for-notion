@@ -12,7 +12,7 @@
   <a href="https://scioncz.github.io/grabbit-for-notion/privacy/"><img alt="No tracking" src="https://img.shields.io/badge/privacy-no%20tracking-111"></a>
 </p>
 
-<p align="center"><img src="store/1-save-light.png" alt="Saving a product page to a Notion database" width="820"></p>
+<p align="center"><img src="store/1-forms.png" alt="Forms in folders, beside a product page" width="820"></p>
 
 ## What it does
 
@@ -23,8 +23,9 @@
 - **Private.** Your token and forms stay in your browser. Pages go only to Notion's API.
 
 <p align="center">
-  <img src="store/2-pick-light.png" alt="Picking a price on the page" width="405">
-  <img src="store/3-forms-dark.png" alt="Forms in groups, dark theme" width="405">
+  <img src="store/2-pick.png" alt="Picking the price on the page" width="270">
+  <img src="store/3-save.png" alt="Saving the product with its price" width="270">
+  <img src="store/4-notion.png" alt="The saved products in Notion" width="270">
 </p>
 
 ## Install

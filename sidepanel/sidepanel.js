@@ -1312,6 +1312,7 @@ async function init() {
         S.fields = [];
         S.existing = null; S.schema = null; S.mode = null; S.modeChosen = false;
         S.snip = structuredClone({ pageIcon: S.form.pageIcon, image: S.form.image });
+        setStatus(""); // "✓ Saved" belonged to the previous page
       }
       await refreshPage();
       renderBanners();

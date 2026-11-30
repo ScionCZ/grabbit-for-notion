@@ -270,7 +270,7 @@ body.panel { height: 100vh; display: flex; flex-direction: column; }
 body.is-dragging, body.is-dragging * { cursor: grabbing !important; user-select: none; }
 .drag-list { min-height: var(--s2); }
 .drop-hint { display: none; padding: var(--s2); border: 1px dashed var(--line); border-radius: var(--r); color: var(--faint); font-size: var(--fs-sm); text-align: center; }
-.drag-list:not(:has(> .fr)):not(.solo) > .drop-hint, body.is-dragging .drag-list:not(.solo) > .drop-hint { display: block; }
+.drag-list:not([data-group=""]):not(:has(> .fr)):not(.solo) > .drop-hint, body.is-dragging .drag-list:not(.solo) > .drop-hint { display: block; }
 body.is-dragging .drag-list:has(> .drag-placeholder) > .drop-hint { display: none; }
 
 /* collapsible groups (hidden fields, form folders) */
