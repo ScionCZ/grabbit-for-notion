@@ -1,0 +1,140 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Snip for Notion</title>
+  <link rel="stylesheet" href="../sidepanel/panel.css">
+  <link rel="stylesheet" href="options.css">
+</head>
+<body class="options">
+  <header class="bar">
+    <img src="../icons/icon32.png" width="20" height="20" alt="">
+    <span class="brand" data-i18n="extName"></span>
+  </header>
+
+  <div class="wrap">
+    <nav class="tabs" role="tablist">
+      <button type="button" role="tab" data-tab="access" data-i18n="tabAccess"></button>
+      <button type="button" role="tab" data-tab="behaviour" data-i18n="tabBehaviour"></button>
+      <button type="button" role="tab" data-tab="appearance" data-i18n="tabAppearance"></button>
+      <button type="button" role="tab" data-tab="guide" data-i18n="tabGuide"></button>
+    </nav>
+
+    <div id="pane-access" role="tabpanel" hidden>
+    <section class="card">
+      <h2 data-i18n="optConnect"></h2>
+      <ol class="steps">
+        <li><span data-i18n="optStep1"></span>
+          <a href="https://www.notion.so/profile/integrations" target="_blank" rel="noopener">notion.so/profile/integrations</a></li>
+        <li data-i18n="optStep2"></li>
+        <li data-i18n="optStep3"></li>
+      </ol>
+      <div class="field">
+        <label for="token" data-i18n="optToken"></label>
+        <div class="row">
+          <input id="token" type="password" autocomplete="off" spellcheck="false" placeholder="ntn_…">
+          <button id="toggleToken" type="button" class="secondary" data-i18n="optShow"></button>
+          <button id="test" type="button" class="primary" data-i18n="optTest"></button>
+        </div>
+        <p id="tokenStatus" class="status"></p>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2 data-i18n="optPages"></h2>
+      <p class="hint" data-i18n="optPagesHelp"></p>
+      <div class="row">
+        <span id="permState" class="current"></span>
+        <button id="permBtn" type="button" class="secondary"></button>
+      </div>
+      <ul id="siteList" class="site-list"></ul>
+      <div class="row site-add">
+        <input id="siteInput" type="text" autocomplete="off" spellcheck="false" placeholder="amazon.de" data-i18n-title="optSiteInput">
+        <button id="siteAdd" type="button" class="secondary" data-i18n="optSiteAdd"></button>
+      </div>
+      <p id="siteStatus" class="status"></p>
+    </section>
+
+    <p class="hint small" data-i18n="optPrivacy"></p>
+    </div>
+
+    <div id="pane-behaviour" role="tabpanel" hidden>
+    <section class="card">
+      <h2 data-i18n="optIconClick"></h2>
+      <label class="radio"><input type="radio" name="iconClick" value="toggle"> <span><b data-i18n="iconClick_toggle"></b><small data-i18n="iconClick_toggle_hint"></small></span></label>
+      <label class="radio"><input type="radio" name="iconClick" value="open"> <span><b data-i18n="iconClick_open"></b><small data-i18n="iconClick_open_hint"></small></span></label>
+      <label class="radio"><input type="radio" name="iconClick" value="quick"> <span><b data-i18n="iconClick_quick"></b><small data-i18n="iconClick_quick_hint"></small></span></label>
+    </section>
+
+    <section class="card">
+      <h2 data-i18n="optQuick"></h2>
+      <p class="hint" data-i18n="optQuickHelp"></p>
+      <select id="defaultForm"></select>
+    </section>
+
+    <section class="card">
+      <h2 data-i18n="afterSaveMenu"></h2>
+      <select id="afterSave"></select>
+    </section>
+
+    <section class="card">
+      <h2 data-i18n="optContent"></h2>
+      <label class="check"><input type="checkbox" data-setting="sourceLink"> <span data-i18n="optSourceLink"></span></label>
+      <label class="check"><input type="checkbox" data-setting="images"> <span data-i18n="optImages"></span></label>
+    </section>
+
+    <section class="card">
+      <h2 data-i18n="optShortcuts"></h2>
+      <ul id="shortcuts" class="shortcut-list"></ul>
+      <button id="editShortcuts" type="button" class="secondary" data-i18n="optEditShortcuts"></button>
+    </section>
+    </div>
+
+    <div id="pane-appearance" role="tabpanel" hidden>
+    <section class="card">
+      <h2 data-i18n="optTheme"></h2>
+      <div class="seg theme-seg" role="radiogroup">
+        <label><input type="radio" name="theme" value="system"> <span data-i18n="theme_system"></span></label>
+        <label><input type="radio" name="theme" value="light"> <span data-i18n="theme_light"></span></label>
+        <label><input type="radio" name="theme" value="dark"> <span data-i18n="theme_dark"></span></label>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2 data-i18n="optDisplay"></h2>
+      <label class="check"><input type="checkbox" data-setting="typeIcons"> <span data-i18n="optTypeIcons"></span></label>
+      <label class="check"><input type="checkbox" data-setting="normalizeNames"> <span data-i18n="optNormalize"></span></label>
+      <p class="hint" data-i18n="optNormalizeHint"></p>
+    </section>
+    </div>
+
+    <div id="pane-guide" role="tabpanel" hidden>
+    <section class="card guide">
+      <h2 data-i18n="guideTitle"></h2>
+      <ol class="steps">
+        <li data-i18n="guide1"></li>
+        <li data-i18n="guide2"></li>
+        <li data-i18n="guide3"></li>
+        <li data-i18n="guide4"></li>
+      </ol>
+      <h3 data-i18n="guideModesTitle"></h3>
+      <dl class="modes">
+        <dt data-i18n="clip_page"></dt><dd data-i18n="guideModePage"></dd>
+        <dt data-i18n="clip_selection"></dt><dd data-i18n="guideModeSelection"></dd>
+        <dt data-i18n="clip_bookmark"></dt><dd data-i18n="guideModeBookmark"></dd>
+        <dt data-i18n="clip_none"></dt><dd data-i18n="guideModeNone"></dd>
+      </dl>
+      <p class="hint" data-i18n="guideModesNote"></p>
+      <h3 data-i18n="guideTipsTitle"></h3>
+      <ul class="tips">
+        <li data-i18n="guideTip1"></li>
+        <li data-i18n="guideTip2"></li>
+        <li data-i18n="guideTip3"></li>
+        <li data-i18n="guideTip4"></li>
+      </ul>
+    </section>
+    </div>
+  </div>
+  <script type="module" src="options.js"></script>
+</body>
+</html>

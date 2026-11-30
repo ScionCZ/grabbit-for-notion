@@ -1,0 +1,9 @@
+# Build output (tools/package.ps1)
+dist/
+*.zip
+
+# Editors and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,64 @@
+body.options { width: auto; background: var(--bg); min-height: 100vh; }
+.options .bar { background: var(--bg); padding: 14px 20px; }
+.wrap { max-width: 620px; margin: 0 auto; padding: 28px 20px 80px; }
+
+/* Settings | Guide */
+.tabs { display: inline-flex; gap: 2px; padding: 3px; margin-bottom: 36px; border-radius: 8px; background: var(--surface); }
+.tabs button {
+  border: 0; background: none; padding: 7px 18px; border-radius: 6px; color: var(--muted); font-weight: 500;
+}
+.tabs button[aria-selected="true"] { background: var(--surface-2); color: var(--fg); box-shadow: 0 1px 2px rgba(0, 0, 0, .2); }
+.tabs button:hover { color: var(--fg); }
+
+/* sections without frames, separated by space */
+.card { background: none; border: 0; padding: 0; margin: 0 0 44px; }
+.card h2 { font-size: 15px; font-weight: 600; margin: 0 0 12px; }
+.card .hint { margin: 0 0 12px; }
+.steps { margin: 0 0 18px; padding-left: 20px; }
+.steps li { margin-bottom: 6px; line-height: 1.55; }
+.steps a { color: var(--accent); }
+.row { display: flex; gap: 8px; align-items: center; margin-bottom: 6px; }
+.row input { flex: 1; font-family: ui-monospace, Consolas, monospace; }
+.current { flex: 1; display: flex; align-items: center; gap: 6px; font-weight: 500; min-width: 0; }
+.options .check { color: var(--fg); margin-bottom: 10px; }
+.options .status { display: block; margin: 6px 0 0; }
+.options #defaultForm { max-width: 360px; }
+.small { font-size: 11.5px; }
+
+.guide h2 { font-size: 15px; }
+.guide h3 { font-size: 14px; margin: 28px 0 10px; }
+.guide .tips { margin: 0; padding-left: 20px; }
+.guide .tips li { margin-bottom: 8px; line-height: 1.55; }
+.modes { display: grid; grid-template-columns: max-content 1fr; gap: 10px 18px; margin: 0 0 12px; }
+.modes dt { font-weight: 600; }
+.modes dd { margin: 0; color: var(--muted); line-height: 1.5; }
+
+/* the same width for both tabs, with or without a scrollbar */
+html { scrollbar-gutter: stable; }
+.site-list { list-style: none; margin: 4px 0 10px; padding: 0; }
+.site-list li { display: flex; align-items: center; gap: 10px; padding: 6px 0; }
+.site-list li .name { flex: 1; font-weight: 500; }
+.site-add { max-width: 420px; }
+
+/* all text on the settings page starts at the same left edge */
+.options .hint { margin-left: 0; margin-right: 0; }
+.options #paneSettings > .hint { margin-top: -12px; }
+/* radio list with a hint per option */
+.radio { display: flex; gap: 10px; align-items: flex-start; padding: 8px 0; cursor: pointer; }
+.radio input { margin-top: 3px; accent-color: var(--accent); }
+.radio b { display: block; font-weight: 500; }
+.radio small { display: block; color: var(--muted); font-size: 12px; margin-top: 2px; }
+
+/* theme: segmented radio buttons */
+.theme-seg { display: inline-flex; max-width: 360px; width: 100%; }
+.theme-seg label { flex: 1; text-align: center; cursor: pointer; padding: 6px 4px; border-radius: 5px; color: var(--muted); }
+.theme-seg input { position: absolute; opacity: 0; pointer-events: none; }
+.theme-seg label:has(input:checked) { background: var(--surface-2); color: var(--fg); font-weight: 600; box-shadow: 0 1px 2px rgba(0, 0, 0, .15); }
+.theme-seg label:has(input:focus-visible) { outline: 2px solid var(--accent); }
+
+/* shortcuts */
+.shortcut-list { list-style: none; margin: 0 0 14px; padding: 0; }
+.shortcut-list li { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 7px 0; }
+kbd { font: 12px ui-monospace, Consolas, monospace; padding: 3px 8px; border-radius: 5px; background: var(--surface-2); border: 1px solid var(--line); }
+kbd.unset { color: var(--faint); font-family: inherit; }
+.options select { max-width: 360px; }
